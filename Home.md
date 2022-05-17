@@ -3,4 +3,4 @@ Contents:
 - Installation
 - System set-up
 - Analysis
-- Troubleshooting
+- [Troubleshooting](https://github.com/JohannesKarwou/transformato/wiki/Troubleshooting)
