@@ -9,7 +9,7 @@ For the simulation:
 
 For the analysis:
 
-- in the output file you specify when running `analysis.py`, typicall some form of `analysis_*.out` 
+- in the output file you specify when running `analysis.py`, typically some form of `analysis_*.out` 
 
 ## Error messages and common causes:
 
