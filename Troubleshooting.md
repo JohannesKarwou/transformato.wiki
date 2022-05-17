@@ -1,4 +1,4 @@
-# Error messages and common causes:
+
 
 ## Getting debug information
 
@@ -11,7 +11,9 @@ For the analysis:
 
 - in the output file you specify when running `analysis.py`, typicall some form of `analysis_*.out` 
 
-## Errors regarding restart (.rst) files:
+## Error messages and common causes:
+
+### Errors regarding restart (.rst) files:
 
 
 ```
