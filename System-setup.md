@@ -20,3 +20,19 @@ You may specify further keywords:
 
 `shape=flatbottom` exchanges the harmonic potential underlying the restraints for a flat-bottomed one of the form `step(r-r0) * (K/2)*(r-r0)^2 `
 
+It should be noted that this means that a small file called `restraints.yaml` is created in your `intst*` - folders.
+These have the following structure:
+```
+system:
+    structure:
+        tlc: LIG # same as in the config.yaml, but only one structure (as only one relevant)
+
+simulation:
+    restraints: "auto" # same as in config.yaml
+    ccs: [3123,3131,5151,5151,5121] # this represents an array of your common core, upon which restraints can be applied
+intst:
+    scaling:0.8 # for non-immediate switches, how far along the scaling is. Only relevant for harmonic potentials.
+```
+It is not recommended to manually edit these files, as they are automatically created for each intst.
+
+
