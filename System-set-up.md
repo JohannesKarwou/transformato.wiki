@@ -1,0 +1,22 @@
+**The documentation here is not yet implemented and more aspirational/for development branches**
+## Restraints
+
+
+**OpenMM only**
+
+To activate automatic restraints for your ligand, add 
+```
+simulation:
+    
+    restraints: "auto"
+```
+to your config.yaml. This wil restrain your ligand in its original position using a harmonic potential of the form `E=0.5*k*(r-r0)²` (where  r is the current distance, r0 the initial distance, and k the force constant), applied within the centers of mass of your ligand and the surrounding protein structure, keeping these two vaguely fixed.
+
+You may specify further keywords:
+
+`k=5` specifies the force constant
+
+`extremities=n` instead attaches `n` bonds to the calculated extremities of the ligand and nearby protein structures, thus cutting down on rotational freedom.
+
+`shape=flatbottom` exchanges the harmonic potential underlying the restraints for a flat-bottomed one of the form `step(r-r0) * (K/2)*(r-r0)^2 `
+
