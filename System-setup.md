@@ -16,9 +16,14 @@ You may specify further keywords:
 
 `k=5` specifies the force constant
 
-`extremities=n` instead attaches `n` bonds to the calculated extremities of the ligand and nearby protein structures, thus cutting down on rotational freedom.
+`extremities=n` instead attaches `n` bonds to the calculated extremities of the ligand and nearby protein structures, thus cutting down on rotational freedom. The only valid value for `n` at the moment ist 2.
 
 `shape=flatbottom` exchanges the harmonic potential underlying the restraints for a flat-bottomed one of the form `step(r-r0) * (K/2)*(r-r0)^2 `
+A full command might thus look like this:
+
+```
+restraints: "auto k=10 extremities=3 shape=harmonic" 
+```
 
 It should be noted that this means that a small file called `restraints.yaml` is created in your `intst*` - folders.
 These have the following structure:
