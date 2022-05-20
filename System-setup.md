@@ -29,10 +29,13 @@ system:
 
 simulation:
     restraints: "auto" # same as in config.yaml
-    ccs: [3123,3131,5151,5151,5121] # this represents an array of your common core, upon which restraints can be applied
+    ccs:  # this represents an array of your common core, upon which restraints can be applied
+        - C1
+        - C2
+        - H2
 intst:
     scaling:0.8 # for non-immediate switches, how far along the scaling is. Only relevant for harmonic potentials.
 ```
-It is not recommended to manually edit these files, as they are automatically created for each intst.
+It is not recommended to manually edit these files, as they are automatically created for each intermediate state.
 
 
