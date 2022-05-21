@@ -9,10 +9,20 @@ After successfully installing transformato, you can now setup your first system.
 
 - A `submit.ipynb` (or just standard .py) that generates your intermediate states
 
-## File structure
+Finally, to actually analyze your simulations and calculate the resulting free energies, you'll need an `analysis.py` script - this is covered on the *Analysis* page.
+
+## File structure and supplying your protein/ligand
 
 Please refer to this convenient and practical flowchart to understand transformato's folder structure:
 ![transformato_folder_structure](https://user-images.githubusercontent.com/79014444/169662892-4ca36c8f-f627-4a74-9295-c6da36df51dd.svg)
+
+While this may look complicated, all you need to do is to:
+1. Create a folder called `your-structure-1` for your first structure
+2. Take the CHARMM-GUI output folder (called something like charmm-gui-4842148) for your solvated ligand-protein complex, move it to this folder and rename it into `complex`
+3. Take the CHARMM-GUI output folder for your solvated ligand in the waterbox, move it to this folder and rename it inti `waterbox`
+4. Do the same with your second, third, fourth... etc. structure
+
+You`ll create the remaining files down below.
 
 ## The config.yaml
 
