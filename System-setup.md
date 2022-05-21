@@ -6,10 +6,13 @@ After successfully installing transformato, you can now setup your first system.
 
 - A `config.yaml` which describes your general simulation parameters
 
+
 - A `submit.ipynb` (or just standard .py) that generates your intermediate states
 
 ## File structure
 
+Please refer to this convenient and practical flowchart to understand transformato's folder structure:
+![transformato_folder_structure](https://user-images.githubusercontent.com/79014444/169662892-4ca36c8f-f627-4a74-9295-c6da36df51dd.svg)
 
 ## The config.yaml
 
