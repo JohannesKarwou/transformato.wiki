@@ -53,15 +53,11 @@ to your `config.yaml`. This wil restrain your ligand in its original position us
 You may specify further keywords:
 
 *Keywords for restraints:*
-
-`k=[int]`:: specifies the force constant. Default value is 3. Sensible values are between 0.1 - 500, depending on the system, but tougher restraints have larger impact on system sampling and accuracy of free energy calculations.
-
-`extremities=[int]`:: instead of restraining the entire common core by its center of mass, attaches `n` bonds to the calculated extremities of the ligand and nearby protein structures, thus cutting down on rotational freedom. The only valid value for `n` at the moment ist 2.
-
-
-
-`shape=flatbottom`:: exchanges the harmonic potential underlying the restraints for a flat-bottomed one of the form 
-$$\left{ step(r-r_0) · (K/2)·(r-r_0)^2} $$
+|Keyword|Description|
+|-------|-----------|
+|`k=[int]`| specifies the force constant. Default value is 3. Sensible values are between 0.1 - 500, depending on the system, but tougher restraints have larger impact on system sampling and accuracy of free energy calculations.
+|`extremities=[int]`|instead of restraining the entire common core by its center of mass, attaches `n` bonds to the calculated extremities of the ligand and nearby protein structures, thus cutting down on rotational freedom. The only valid value for `n` at the moment ist 2.
+|`shape=flatbottom`| exchanges the harmonic potential underlying the restraints for a flat-bottomed one of the form `step(r-r_0) · (K/2)·(r-r_0)^2`
 
 A full command might thus look like this:
 
@@ -105,9 +101,9 @@ To activate manual restraints for your ligand, add
 simulation:
     restraints: "manual"
 ```
-to your config.yaml. Below, you may now specify an arbitrary number of restraints using the https://docs.mdanalysis.org/stable/documentation_pages/selections.html#simple-selections[MDAnalysis selection syntax]:
+to your config.yaml. Below, you may now specify an arbitrary number of restraints using the [MDAnalysis selection syntax](https://docs.mdanalysis.org/stable/documentation_pages/selections.html#simple-selections):
 
-.*config.yaml*
+*config.yaml*
 
 ```yaml
 simulation:
@@ -119,7 +115,36 @@ simulation:
             k: 30
             override-distance: 2.41
 ```
+You may define as many restraints as you like:
 
+<details><summary>Code example with many restraints</summary>
 
+*config.yaml*
+```yaml
+simulation:
+    restraints: "manual"
+        restraint:
+            shape: "harmonic"
+            group1: "resname LIG and type C"
+            group2: "protein and type CA"
+        restraint:
+            shape: "flatbottom"
+            group1: "resname LIG and type C"
+            group2: "protein and type CA"
+        restraint:
+            shape: "harmonic"
+            group1: "resname LIG and name C14"
+            group2: "sphlayer 5 15 name C14 and protein and type CA"
+                    
+```
+
+</details>
+
+|Keyword|Values|Description|
+|-------|-------|-------------|
+|`shape`|`"harmonic"` `"flatbottom"`|Shape of the energy potential. Default is "harmonic"|
+|`group1` `group2`|Any [MDAnalysis selection string](https://docs.mdanalysis.org/stable/documentation_pages/selections.html#simple-selections)|Defines which Common Core atoms are members of group1 or group2. Please note that group1 **must** be the ligand, and group2 the protein.|
+|`k`|`[float]`|*(optional)*: Defines the harmonic force constant. Default is 3.|
+|`override-distance`|`[float]`|*(optional)*: By default, forces are 0 when the atom groups have their initial distance to each other. By setting this parameter, you may define a custom r0, allowing you to push or pull atom groups.
 
 As with automatic restraints, even manually specified restraints will never act on atoms not in the common core, as this would lead to nonsensical energy calculations.
