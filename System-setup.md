@@ -113,7 +113,7 @@ simulation:
             group1: "resname LIG and type C"
             group2: "protein and type CA"
             k: 30
-            override-distance: 2.41
+            r0: 2.41
 ```
 You may define as many restraints as you like:
 
@@ -145,6 +145,6 @@ simulation:
 |`shape`|`"harmonic"` `"flatbottom"`|Shape of the energy potential. Default is "harmonic"|
 |`group1` `group2`|Any [MDAnalysis selection string](https://docs.mdanalysis.org/stable/documentation_pages/selections.html#simple-selections)|Defines which Common Core atoms are members of group1 or group2. Please note that group1 **must** be the ligand, and group2 the protein.|
 |`k`|`[float]`|*(optional)*: Defines the harmonic force constant. Default is 3.|
-|`override-distance`|`[float]`|*(optional)*: By default, forces are 0 when the atom groups have their initial distance to each other. By setting this parameter, you may define a custom r0, allowing you to push or pull atom groups.
+|`r0`|`[float]`|*(optional)*: **Harmonic Potential:** By default, forces are 0 when the atom groups have their initial distance to each other. By setting this parameter, you may define a custom r0, allowing you to push or pull atom groups.  **Flat-Bottom Potential:** Represents the well size. Defaults to 1.5
 
 As with automatic restraints, even manually specified restraints will never act on atoms not in the common core, as this would lead to nonsensical energy calculations.
