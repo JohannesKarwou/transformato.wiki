@@ -11,16 +11,6 @@ After successfully installing transformato, you can now setup your first system.
 ## File structure
 
 
-```mermaid
-
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
-
-```
-
 ## The config.yaml
 
 ## The submit script
@@ -57,7 +47,7 @@ You may specify further keywords:
 
 
 `shape=flatbottom`:: exchanges the harmonic potential underlying the restraints for a flat-bottomed one of the form 
-$$ step(r-r_0) · (K/2)·(r-r_0)^2 $$.
+$$\left{ step(r-r_0) · (K/2)·(r-r_0)^2} $$
 
 A full command might thus look like this:
 
