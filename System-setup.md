@@ -1,0 +1,120 @@
+# System setup
+
+After successfully installing transformato, you can now setup your first system. For this, you require three items:
+
+- The output of [CHARMM-GUI](http://www.charmm-gui.org/)'s solution builder for your ligand - solvated once at its position within the protein-ligand complex and once in a pure waterbox.
+
+- A `config.yaml` which describes your general simulation parameters
+
+- A `submit.ipynb` (or just standard .py) that generates your intermediate states
+
+## File structure
+
+
+```mermaid
+
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+
+```
+
+## The config.yaml
+
+## The submit script
+
+WARNING: The documentation here is not yet implemented and more aspirational/for development branches
+
+## Restraints
+
+
+
+**OpenMM only**
+
+Transformato supports two types of restraints: automatic and manual restraints.
+
+### Automatic Restraints
+
+To activate automatic restraints for your ligand, add 
+
+*config.yaml*
+```yaml
+simulation:
+    restraints: "auto"
+```
+to your `config.yaml`. This wil restrain your ligand in its original position using a harmonic potential of the form `E=0.5*k*(r-r0)²` (where  r is the current distance, r0 the initial distance, and k the force constant), applied within the centers of mass of your ligand and the surrounding protein structure, keeping these two vaguely fixed.
+
+You may specify further keywords:
+
+*Keywords for restraints:*
+
+`k=[int]`:: specifies the force constant. Default value is 3. Sensible values are between 0.1 - 500, depending on the system, but tougher restraints have larger impact on system sampling and accuracy of free energy calculations.
+
+`extremities=[int]`:: instead of restraining the entire common core by its center of mass, attaches `n` bonds to the calculated extremities of the ligand and nearby protein structures, thus cutting down on rotational freedom. The only valid value for `n` at the moment ist 2.
+
+
+
+`shape=flatbottom`:: exchanges the harmonic potential underlying the restraints for a flat-bottomed one of the form step(r-r0) · (K/2)·(r-r0)².
+
+A full command might thus look like this:
+
+
+
+```yaml
+restraints: "auto k=10 extremities=3 shape=harmonic" 
+```
+
+
+CAUTION: Be somewhat sure of what your structure looks like, and do a sanity check on the generated restraints before production. As all restraints only act on the common core, setting an arbitrarily high number of extermities can lead to strange results
+
+It should be noted that this means that a small file called `restraints.yaml` is created in your `intst*` - folders.
+These have the following structure:
+
+
+```yaml
+system:
+    structure:
+        tlc: LIG # same as in the config.yaml, but only one structure (as only one relevant)
+
+simulation:
+    restraints: "auto" # same as in config.yaml
+    ccs:  # this represents an array of your common core, upon which restraints can be applied
+        - C1
+        - C2
+        - H2
+intst:
+    scaling:0.8 # for non-immediate switches, how far along the scaling is. Only relevant for harmonic potentials.
+```
+
+It is not recommended to manually edit these files, as they are automatically created for each intermediate state.
+
+### Manual Restraints
+
+To activate manual restraints for your ligand, add 
+
+*config.yaml*
+
+```yaml
+simulation:
+    restraints: "manual"
+```
+to your config.yaml. Below, you may now specify an arbitrary number of restraints using the https://docs.mdanalysis.org/stable/documentation_pages/selections.html#simple-selections[MDAnalysis selection syntax]:
+
+.*config.yaml*
+
+```yaml
+simulation:
+    restraints: "manual"
+        restraint:
+            shape: "harmonic"
+            group1: "resname LIG and type C"
+            group2: "protein and type CA"
+            k: 30
+            override-distance: 2.41
+```
+
+
+
+As with automatic restraints, even manually specified restraints will never act on atoms not in the common core, as this would lead to nonsensical energy calculations.
