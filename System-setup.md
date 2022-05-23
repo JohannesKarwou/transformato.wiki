@@ -123,15 +123,16 @@ You may define as many restraints as you like:
 ```yaml
 simulation:
     restraints: "manual"
-        restraint:
+    manualrestraints:
+        restraint1:
             shape: "harmonic"
             group1: "resname LIG and type C"
             group2: "protein and type CA"
-        restraint:
+        restraint2:
             shape: "flatbottom"
             group1: "resname LIG and type C"
             group2: "protein and type CA"
-        restraint:
+        restraint3:
             shape: "harmonic"
             group1: "resname LIG and name C14"
             group2: "sphlayer 5 15 name C14 and protein and type CA"
