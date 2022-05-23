@@ -108,7 +108,8 @@ to your config.yaml. Below, you may now specify an arbitrary number of restraint
 ```yaml
 simulation:
     restraints: "manual"
-        restraint:
+    manualrestraints:
+        restraint1:
             shape: "harmonic"
             group1: "resname LIG and type C"
             group2: "protein and type CA"
