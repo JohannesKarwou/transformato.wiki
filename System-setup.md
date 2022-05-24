@@ -53,11 +53,11 @@ to your `config.yaml`. This wil restrain your ligand in its original position us
 You may specify further keywords:
 
 *Keywords for restraints:*
-|Keyword|Description|
-|-------|-----------|
-|`k=[int]`| specifies the force constant. Default value is 3. Sensible values are between 0.1 - 500, depending on the system, but tougher restraints have larger impact on system sampling and accuracy of free energy calculations.
-|`extremities=[int]`|instead of restraining the entire common core by its center of mass, attaches `n` bonds to the calculated extremities of the ligand and nearby protein structures, thus cutting down on rotational freedom. The only valid value for `n` at the moment ist 2.
-|`shape=flatbottom`| exchanges the harmonic potential underlying the restraints for a flat-bottomed one of the form `step(r-r_0) · (K/2)·(r-r_0)^2`
+|Keyword|Values|Description|
+|-------|-------|----|
+|`k=`|`[int]`| specifies the force constant. Default value is 3. Sensible values are between 0.1 - 500, depending on the system, but tougher restraints have larger impact on system sampling and accuracy of free energy calculations.
+|`extremities=` |`[int]`|instead of restraining the entire common core by its center of mass, attaches `n` bonds to the calculated extremities of the ligand and nearby protein structures, thus cutting down on rotational freedom. 
+|`shape=`|`flatbottom`| exchanges the harmonic potential underlying the restraints for a flat-bottomed one of the form `step(r-r_0) · (K/2)·(r-r_0)^2`
 
 A full command might thus look like this:
 
