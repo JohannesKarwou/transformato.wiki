@@ -22,6 +22,7 @@ While this may look complicated, all you need to do is to:
 2. Take the CHARMM-GUI output folder (called something like charmm-gui-4842148) for your solvated ligand-protein complex, move it to this folder and rename it into `complex`
 3. Take the CHARMM-GUI output folder for your solvated ligand in the waterbox, move it to this folder and rename it inti `waterbox`
 4. Do the same with your second, third, fourth... etc. structure
+5. **Run the equillibration** part of the provided simulation input. An equillibrated system (and the generated .rst file) are necesary for transformato.
 
 You`ll create the remaining files down below.
 
