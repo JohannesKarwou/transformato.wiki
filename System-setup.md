@@ -30,11 +30,11 @@ You`ll create the remaining files down below.
 
 ## The submit script
 
-WARNING: The documentation here is not yet implemented and more aspirational/for development branches
+
 
 ## Restraints
 
-
+WARNING: The documentation here is not yet implemented and more aspirational/for development branches
 
 **OpenMM only**
 
@@ -59,7 +59,7 @@ You may specify further keywords:
 |`k=`|`[int]`|*(optional)* Specifies the force constant. Default value is 3. Sensible values are between 0.1 - 500, depending on the system, but tougher restraints have larger impact on system sampling and accuracy of free energy calculations. Default is `k=3`
 |`extremities=` |`[int]`|*(optional)* Instead of restraining the entire common core by its center of mass, attaches `n` bonds to the calculated extremities of the ligand and nearby protein structures, thus cutting down on rotational freedom. If not specified, the entire ligand is restrained by its center of mass
 |`shape=`|`harmonic` `flatbottom`|*(optional)* Exchanges the harmonic potential underlying the restraints for a flat-bottomed one of the form `step(r-r_0) · (K/2)·(r-r_0)^2` Default is `harmonic`
-|`scaling=`|Presence sufficient|*(optional)* Scales the value of `k` by `lambda_value_electrostatic` - basically, this means that the restraints are switched on throughout the first few (typically 4) intermediates states, instead of being full-power immediately. Default is `False`|
+|`scaling`|Presence toggles|*(optional)* Scales the value of `k` by `lambda_value_electrostatic` - basically, this means that the restraints are switched on throughout the first few (typically 4) intermediates states, instead of being full-power immediately. Default is `False`|
 
 A full command might thus look like this:
 
